@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'check = 점검과 재시작, diag = CLI 확인(재시작 안 함)'
+        description: 'check = 점검과 재시작, diag = 조회만(재시작 안 함)'
         default: 'check'
 
 concurrency:
@@ -24,7 +24,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: npm i -g @cloudtype/cli@1.0.3
       - name: 점검과 재시작
         env:
           CLOUDTYPE_TOKEN: ${{ secrets.CLOUDTYPE_TOKEN }}
