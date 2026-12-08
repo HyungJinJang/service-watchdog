@@ -6,7 +6,8 @@
     {
       "name": "brand-commerce-api",
       "url": "https://port-0-brand-commerce-api-muukgog91846b6ec.sel3.cloudtype.app",
-      "path": "/healthz"
+      "path": "/healthz",
+      "expect": "ok"
     },
     {
       "name": "football-api-production",

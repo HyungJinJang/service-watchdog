@@ -26,7 +26,9 @@ async function alive(s) {
   for (let i = 0; i < 3; i++) {
     try {
       const r = await fetch(s.url + s.path, { signal: AbortSignal.timeout(15000) });
-      if (r.status === 200) return true;
+      // 중지된 서비스는 게이트웨이가 200 과 빈 본문을 돌려준다. 본문이 있어야 살아 있는 것으로 본다(expect 가 있으면 그 글자도 포함해야 함)
+      const body = (await r.text()).trim();
+      if (r.status === 200 && body && (!s.expect || body.includes(s.expect))) return true;
     } catch { /* 다시 시도 */ }
     await sleep(5000);
   }
