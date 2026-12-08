@@ -1,0 +1,32 @@
+name: watchdog
+
+# 10분마다 서비스 상태를 확인하고, 응답이 없으면 클라우드타입에서 다시 켠다.
+# (GitHub의 예약 실행은 몇 분 늦을 수 있다. 공개 저장소라 실행 시간 제한이 없다)
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'check = 점검과 재시작, diag = CLI 확인(재시작 안 함)'
+        default: 'check'
+
+concurrency:
+  group: watchdog
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm i -g @cloudtype/cli@1.0.3
+      - name: 점검과 재시작
+        env:
+          CLOUDTYPE_TOKEN: ${{ secrets.CLOUDTYPE_TOKEN }}
+          MODE: ${{ github.event.inputs.mode || 'check' }}
+        run: node watchdog.mjs
