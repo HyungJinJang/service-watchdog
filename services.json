@@ -1,12 +1,17 @@
-[
-  {
-    "name": "brand-commerce-api",
-    "url": "https://port-0-brand-commerce-api-muukgog91846b6ec.sel3.cloudtype.app",
-    "path": "/healthz"
-  },
-  {
-    "name": "football-api-production",
-    "url": "https://port-0-football-api-production-muukgog91846b6ec.sel3.cloudtype.app",
-    "path": "/healthz"
-  }
-]
+{
+  "scope": "dgtk0000",
+  "project": "football",
+  "stage": "main",
+  "services": [
+    {
+      "name": "brand-commerce-api",
+      "url": "https://port-0-brand-commerce-api-muukgog91846b6ec.sel3.cloudtype.app",
+      "path": "/healthz"
+    },
+    {
+      "name": "football-api-production",
+      "url": "https://port-0-football-api-production-muukgog91846b6ec.sel3.cloudtype.app",
+      "path": "/healthz"
+    }
+  ]
+}
