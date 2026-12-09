@@ -28,7 +28,8 @@ async function alive(s) {
       const r = await fetch(s.url + s.path, { signal: AbortSignal.timeout(15000) });
       // 중지된 서비스는 게이트웨이가 200 과 빈 본문을 돌려준다. 본문이 있어야 살아 있는 것으로 본다(expect 가 있으면 그 글자도 포함해야 함)
       const body = (await r.text()).trim();
-      if (r.status === 200 && body && (!s.expect || body.includes(s.expect))) return true;
+      // anyStatus: 점검용 주소가 없는 서비스는 앱이 응답한 것(5xx 아님, 본문 있음)만으로 살아 있다고 본다
+      if ((s.anyStatus ? r.status < 500 : r.status === 200) && body && (!s.expect || body.includes(s.expect))) return true;
     } catch { /* 다시 시도 */ }
     await sleep(5000);
   }
